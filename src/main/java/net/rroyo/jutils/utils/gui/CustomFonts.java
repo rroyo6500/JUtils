@@ -63,7 +63,21 @@ public final class CustomFonts {
         Validator.notBlank(key, "Key cannot be blank");
         Validator.inRange(size, 1, 90, "Size must be in range");
 
-        Font prev = CustomFonts.fonts.putIfAbsent(key, Font.createFont(Font.TRUETYPE_FONT, file).deriveFont(size));
+        addFont(key, Font.createFont(Font.TRUETYPE_FONT, file), size);
+    }
+
+    /**
+     * Adds a font to the internal font collection using a Font object.
+     * The font is identified by a unique name and can be derived to a specific size.
+     *
+     * @param key The identifier for the font to be added. This name will be used for retrieving the font.
+     * @param font The Font object.
+     * @param size The desired font size to derive from the base font.
+     */
+    public static void addFont(String key, Font font, float size) {
+        Validator.notNull(font, "Font cannot be null");
+
+        Font prev = CustomFonts.fonts.putIfAbsent(key, font.deriveFont(size));
         Validator.assertFalse(prev != null, "Font key already exists: " + key);
 
         Log.info("Font " + key + " added to font list");

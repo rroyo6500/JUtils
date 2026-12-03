@@ -6,7 +6,7 @@
 
     <groupId>net.rroyo.jutils</groupId>
     <artifactId>jutils</artifactId>
-    <version>3.1.0</version>
+    <version>3.1.1</version>
     <packaging>jar</packaging>
 
     <name>JUtils</name>
@@ -31,7 +31,7 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-            <version>26.7.0</version>
+            <version>26.10.0</version>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
