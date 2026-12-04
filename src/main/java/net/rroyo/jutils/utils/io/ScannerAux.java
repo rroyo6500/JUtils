@@ -72,6 +72,31 @@ public final class ScannerAux {
     }
 
     /**
+     * Displays a prompt and reads a long with default separator.
+     *
+     * @param prompt The message to show the user.
+     * @return The entered long.
+     */
+    public static long readLong (String prompt) {
+        return readInt(prompt, true);
+    }
+
+    /**
+     * Displays a prompt and reads a long.
+     *
+     * @param prompt The message to show the user.
+     * @param promptSeparator Whether to add a default separator (": ") after the prompt.
+     * @return The entered long.
+     */
+    public static long readLong (String prompt, boolean promptSeparator) {
+        Validator.notBlank(prompt, "Prompt cannot be blank");
+        System.out.print(prompt + ((promptSeparator) ? ": " : ""));
+        long value = in.nextLong();
+        in.nextLine();
+        return value;
+    }
+
+    /**
      * Displays a prompt and reads a double with default separator.
      *
      * @param prompt The message to show the user.
@@ -92,6 +117,31 @@ public final class ScannerAux {
         Validator.notBlank(prompt, "Prompt cannot be blank");
         System.out.print(prompt + ((promptSeparator) ? ": " : ""));
         double value = in.nextDouble();
+        in.nextLine();
+        return value;
+    }
+
+    /**
+     * Displays a prompt and reads a float with default separator.
+     *
+     * @param prompt The message to show the user.
+     * @return The entered float.
+     */
+    public static double readFloat (String prompt) {
+        return readDouble(prompt, true);
+    }
+
+    /**
+     * Displays a prompt and reads a floating-point number (float).
+     *
+     * @param prompt The message to show the user.
+     * @param promptSeparator Whether to add a default separator (": ") after the prompt.
+     * @return The entered float.
+     */
+    public static double readFloat (String prompt, boolean promptSeparator) {
+        Validator.notBlank(prompt, "Prompt cannot be blank");
+        System.out.print(prompt + ((promptSeparator) ? ": " : ""));
+        double value = in.nextFloat();
         in.nextLine();
         return value;
     }
