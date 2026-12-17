@@ -21,7 +21,7 @@ public final class ScannerAux {
     private ScannerAux(){}
 
     /** Single Scanner instance linked to system standard input. */
-    private static Scanner in = new Scanner(System.in);
+    private static final Scanner IN = new Scanner(System.in);
 
     /**
      * Displays a prompt and reads a full line of text with default separator.
@@ -43,7 +43,7 @@ public final class ScannerAux {
     public static String readString (String prompt, boolean promptSeparator) {
         Validator.notBlank(prompt, "Prompt cannot be blank");
         System.out.print(prompt + ((promptSeparator) ? ": " : ""));
-        return in.nextLine();
+        return IN.nextLine();
     }
 
     /**
@@ -66,8 +66,33 @@ public final class ScannerAux {
     public static int readInt (String prompt, boolean promptSeparator) {
         Validator.notBlank(prompt, "Prompt cannot be blank");
         System.out.print(prompt + ((promptSeparator) ? ": " : ""));
-        int value = in.nextInt();
-        in.nextLine();
+        int value = IN.nextInt();
+        IN.nextLine();
+        return value;
+    }
+
+    /**
+     * Displays a prompt and reads a long with default separator.
+     *
+     * @param prompt The message to show the user.
+     * @return The entered long.
+     */
+    public static long readLong (String prompt) {
+        return readInt(prompt, true);
+    }
+
+    /**
+     * Displays a prompt and reads a long.
+     *
+     * @param prompt The message to show the user.
+     * @param promptSeparator Whether to add a default separator (": ") after the prompt.
+     * @return The entered long.
+     */
+    public static long readLong (String prompt, boolean promptSeparator) {
+        Validator.notBlank(prompt, "Prompt cannot be blank");
+        System.out.print(prompt + ((promptSeparator) ? ": " : ""));
+        long value = IN.nextLong();
+        IN.nextLine();
         return value;
     }
 
@@ -91,8 +116,33 @@ public final class ScannerAux {
     public static double readDouble (String prompt, boolean promptSeparator) {
         Validator.notBlank(prompt, "Prompt cannot be blank");
         System.out.print(prompt + ((promptSeparator) ? ": " : ""));
-        double value = in.nextDouble();
-        in.nextLine();
+        double value = IN.nextDouble();
+        IN.nextLine();
+        return value;
+    }
+
+    /**
+     * Displays a prompt and reads a float with default separator.
+     *
+     * @param prompt The message to show the user.
+     * @return The entered float.
+     */
+    public static double readFloat (String prompt) {
+        return readDouble(prompt, true);
+    }
+
+    /**
+     * Displays a prompt and reads a floating-point number (float).
+     *
+     * @param prompt The message to show the user.
+     * @param promptSeparator Whether to add a default separator (": ") after the prompt.
+     * @return The entered float.
+     */
+    public static double readFloat (String prompt, boolean promptSeparator) {
+        Validator.notBlank(prompt, "Prompt cannot be blank");
+        System.out.print(prompt + ((promptSeparator) ? ": " : ""));
+        double value = IN.nextFloat();
+        IN.nextLine();
         return value;
     }
 
@@ -116,7 +166,7 @@ public final class ScannerAux {
     public static boolean readBoolean (String prompt, boolean promptSeparator) {
         Validator.notBlank(prompt, "Prompt cannot be blank");
         System.out.print(prompt + ((promptSeparator) ? ": " : ""));
-        return in.nextBoolean();
+        return IN.nextBoolean();
     }
 
     /**
@@ -139,6 +189,6 @@ public final class ScannerAux {
     public static char readChar (String prompt, boolean promptSeparator) {
         Validator.notBlank(prompt, "Prompt cannot be blank");
         System.out.print(prompt + ((promptSeparator) ? ": " : ""));
-        return in.next().charAt(0);
+        return IN.next().charAt(0);
     }
 }

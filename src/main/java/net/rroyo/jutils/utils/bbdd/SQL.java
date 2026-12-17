@@ -1,8 +1,11 @@
 package net.rroyo.jutils.utils.bbdd;
 
+import net.rroyo.jutils.events.SQLEvent;
 import net.rroyo.jutils.utils.bbdd.data.value.Value;
+import net.rroyo.jutils.utils.events.EventHandler;
 import net.rroyo.jutils.utils.logging.Log;
 
+import javax.xml.transform.Result;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,24 +64,31 @@ public final class SQL implements AutoCloseable{
     }
 
     public boolean execute() throws SQLException {
+        boolean result = false;
         try {
             CallableStatement cs = (CallableStatement) getStatement();
-            return cs.execute();
+            return (result = cs.execute());
         } catch (ClassCastException e) {
             PreparedStatement ps = (PreparedStatement) getStatement();
-            return ps.execute();
+            return (result = ps.execute());
         } catch (SQLException e) {
             Log.error(e.getMessage());
             return false;
+        } finally {
+            EventHandler.send(new SQLEvent(this, SQLEvent.SQLEventTypes.EXECUTE, new SQLData<Boolean>(result)));
         }
     }
     public ResultSet executeQuery() throws SQLException {
         PreparedStatement ps = (PreparedStatement) getStatement();
-        return ps.executeQuery();
+        ResultSet rs = ps.executeQuery();
+        EventHandler.send(new SQLEvent(this, SQLEvent.SQLEventTypes.QUERY, new SQLData<ResultSet>(rs)));
+        return rs;
     }
     public int executeUpdate() throws SQLException {
         PreparedStatement ps = (PreparedStatement) getStatement();
-        return ps.executeUpdate();
+        int updatedRows = ps.executeUpdate();
+        EventHandler.send(new SQLEvent(this, SQLEvent.SQLEventTypes.UPDATE, new SQLData<Integer>(updatedRows)));
+        return updatedRows;
     }
 
     public Object getOutValue(int paramIndex) {
