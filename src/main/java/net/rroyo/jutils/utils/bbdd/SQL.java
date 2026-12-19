@@ -75,19 +75,19 @@ public final class SQL implements AutoCloseable{
             Log.error(e.getMessage());
             return false;
         } finally {
-            EventHandler.send(new SQLEvent<Boolean>(this, SQLEvent.SQLEventTypes.EXECUTE, result));
+            EventHandler.send(new SQLEvent(this, SQLEvent.SQLEventTypes.EXECUTE, new SQLData<Boolean>(result)));
         }
     }
     public ResultSet executeQuery() throws SQLException {
         PreparedStatement ps = (PreparedStatement) getStatement();
         ResultSet rs = ps.executeQuery();
-        EventHandler.send(new SQLEvent<ResultSet>(this, SQLEvent.SQLEventTypes.QUERY, rs));
+        EventHandler.send(new SQLEvent(this, SQLEvent.SQLEventTypes.QUERY, new SQLData<ResultSet>(rs)));
         return rs;
     }
     public int executeUpdate() throws SQLException {
         PreparedStatement ps = (PreparedStatement) getStatement();
         int updatedRows = ps.executeUpdate();
-        EventHandler.send(new SQLEvent<Integer>(this, SQLEvent.SQLEventTypes.QUERY, updatedRows));
+        EventHandler.send(new SQLEvent(this, SQLEvent.SQLEventTypes.UPDATE, new SQLData<Integer>(updatedRows)));
         return updatedRows;
     }
 
